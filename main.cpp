@@ -1,4 +1,6 @@
+#ifdef _WIN32
 #include <windows.h>
+#endif
 #include <GL/glut.h>
 #include <vector>
 #include <fstream>
@@ -121,7 +123,7 @@ void display() {
 
 void update(int value) {
     glutPostRedisplay();
-    glutTimerFunc(16, update, 0);  // 16ms'de bir çaðýrmaya yarýyor hoca isterse deðiþtiririm.
+    glutTimerFunc(16, update, 0);  // Redraw roughly every 16 ms (~60 FPS).
 }
 
 
@@ -142,12 +144,12 @@ void mouseClick(int button, int state, int x, int y) {
     if (button == GLUT_LEFT_BUTTON) {
         if (state == GLUT_DOWN) {
             isMouseDown = true;
-            isAutoRotating = false;  // Fare ile týklanýnca otomatik dönüþ durdurmaya yarýyor hoca isterse deðiþtiririm.
+            isAutoRotating = false;  // Pause auto-rotation while the left mouse button is held.
             lastX = x;
             lastY = y;
         } else {
             isMouseDown = false;
-            isAutoRotating = true;  // Fareyi býraktýðýnda otomatik dönüþ tekrarýna yarýyor hoca isterse deðiþtiririm.
+            isAutoRotating = true;  // Resume auto-rotation when the mouse button is released.
         }
     }
 }
@@ -157,8 +159,8 @@ void keyboard(unsigned char key, int x, int y) {
     if (key == 's') cameraZ -= 0.1f;
     if (key == 'a') cameraX += 0.1f;
     if (key == 'd') cameraX -= 0.1f;
-    if (key == 'r') scale += 0.1f;  // Ölçeklemeyi artýr
-    if (key == 'f') scale -= 0.1f;  // Ölçeklemeyi azalt
+    if (key == 'r') scale += 0.1f;  // Scale up
+    if (key == 'f') scale -= 0.1f;  // Scale down
 }
 
 
@@ -168,11 +170,11 @@ void init() {
     setupLighting();
 }
 
-// Ana fonksiyon
+// Entry point
 int main(int argc, char** argv) {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
-    glutCreateWindow("Dragon OBJ Viewer ");
+    glutCreateWindow("OpenGL OBJ Viewer");
     glutDisplayFunc(display);
     glutKeyboardFunc(keyboard);
     glutMouseFunc(mouseClick);

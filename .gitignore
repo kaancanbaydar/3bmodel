@@ -1,0 +1,7 @@
+# Build output
+*.exe
+*.o
+*.obj.bak
+
+# Dev-C++ local layout
+*.layout

@@ -1,5 +1,5 @@
 
-// projeodevi.cpp
+// triangle_demo.cpp - minimal GLUT demo: a rotating, pulsing RGB triangle.
 #include <GL/glut.h>
 #include <vector>
 #include <iostream>
@@ -49,7 +49,7 @@ int main(int argc, char** argv) {
     glutInit(&argc, argv);
     glutInitDisplayMode(GLUT_DOUBLE | GLUT_RGB | GLUT_DEPTH);
     glutInitWindowSize(800, 600);
-    glutCreateWindow("3B Model Goruntuleyici");
+    glutCreateWindow("Triangle Demo");
     init();
     glutDisplayFunc(display);
     glutTimerFunc(16, timer, 0);

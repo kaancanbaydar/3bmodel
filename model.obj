@@ -1,4 +1,4 @@
-# Basit bir küp modeli (6 yüz, 12 üçgen)
+# Simple cube model (6 faces, 12 triangles)
 v -1.0 -1.0 -1.0
 v  1.0 -1.0 -1.0
 v  1.0  1.0 -1.0
